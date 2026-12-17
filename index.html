@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2027 日本家族 6 日遊提案｜南東北・仙台 vs 北陸・金澤</title>
+    <!-- 引入 Google Fonts：優雅襯線體與易讀無襯線體 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#F9F6F0',
+                        ink: '#3E3A36',
+                        inkLight: '#6E6862',
+                        sendai: '#6B8E78',      // 莫蘭迪抹茶綠
+                        sendaiLight: '#EAF1EC',
+                        sendaiDark: '#4D6B58',
+                        kanazawa: '#C87A5B',    // 溫暖陶土橘紅
+                        kanazawaLight: '#F7ECE7',
+                        kanazawaDark: '#9E5B40',
+                        sand: '#EAE3D5'
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif TC"', 'serif'],
+                        sans: ['"Noto Sans TC"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 全站字級放大 125%（長輩友善閱讀比例） */
+        html {
+            font-size: 125%;
+        }
+
+        /* 手帳紙張微紋理背景 */
+        body {
+            background-color: #FAF7F2;
+            background-image: 
+                radial-gradient(rgba(62, 58, 54, 0.04) 1px, transparent 0),
+                radial-gradient(rgba(107, 142, 120, 0.02) 1px, transparent 0);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+            color: #3E3A36;
+            font-family: 'Noto Sans TC', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* 紙膠帶裝飾效果 */
+        .washi-tape {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-1.5deg);
+            width: 110px;
+            height: 26px;
+            opacity: 0.78;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            border-left: 2px dotted rgba(255,255,255,0.6);
+            border-right: 2px dotted rgba(255,255,255,0.6);
+            pointer-events: none;
+        }
+
+        /* 手帳卡片柔邊與微陰影 */
+        .journal-card {
+            background: rgba(255, 253, 249, 0.92);
+            border: 1px solid #E5DDD0;
+            box-shadow: 0 6px 20px rgba(62, 58, 54, 0.05);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .journal-card:hover {
+            box-shadow: 0 10px 26px rgba(62, 58, 54, 0.08);
+        }
+
+        /* 頁籤切換動畫 */
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.35s ease;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* SVG 地圖互動樣式 */
+        .map-node {
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+        .map-node:hover {
+            transform: scale(1.18);
+        }
+        .map-tooltip {
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        /* 手繪虛線動畫 */
+        .dash-route {
+            stroke-dasharray: 7 6;
+            animation: dashMove 28s linear infinite;
+        }
+        @keyframes dashMove {
+            to { stroke-dashoffset: -260; }
+        }
+
+        /* 柔和捲軸 */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #F2EDE4; }
+        ::-webkit-scrollbar-thumb { background: #CBBFAC; border-radius: 99px; }
+    </style>
+</head>
+<body class="antialiased selection:bg-sand selection:text-ink">
+
+    <!-- 頂部導覽列 -->
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-[#F9F6F0]/90 border-b border-[#E5DDD0]">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-sand text-ink font-serif font-bold text-sm shrink-0">旅</span>
+                <span class="font-serif font-semibold text-sm sm:text-base tracking-wide truncate">2027 日本家族 6 日遊手帳</span>
+            </div>
+            <!-- 快速跳轉 / 頁籤控制 -->
+            <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto py-1">
+                <button data-tab="overview" class="nav-tab-btn px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all bg-ink text-paper shadow-sm whitespace-nowrap">
+                    總覽對比
+                </button>
+                <button data-tab="sendai" class="nav-tab-btn px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all text-inkLight hover:bg-sendaiLight hover:text-sendaiDark whitespace-nowrap">
+                    方案 1：仙台
+                </button>
+                <button data-tab="kanazawa" class="nav-tab-btn px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all text-inkLight hover:bg-kanazawaLight hover:text-kanazawaDark whitespace-nowrap">
+                    方案 2：金澤
+                </button>
+                <a href="#vote" class="hidden md:inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-medium border border-[#D4CBB9] text-ink hover:bg-sand/60 transition whitespace-nowrap">
+                    前往投票 ↓
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 space-y-12">
+
+        <!-- Hero 標題區 -->
+        <section class="text-center max-w-3xl mx-auto space-y-4">
+            <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-white/80 border border-[#E5DDD0] text-xs tracking-widest text-inkLight shadow-sm">
+                <span>✦ FAMILY TRIP PROPOSAL</span>
+                <span>•</span>
+                <span>MAY 2027</span>
+            </div>
+            <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-wide text-ink leading-tight">
+                2027 日本家族 6 日遊提案
+            </h1>
+            <p class="text-sm sm:text-base text-inkLight leading-relaxed">
+                2027/5/15（六）～ 5/20（四）｜12 位大人（含 80 歲長者）｜悠閒不趕路・溫泉與美食
+            </p>
+            <div class="flex flex-wrap justify-center gap-2 pt-2 text-xs">
+                <span class="px-3 py-1 rounded-full bg-sendaiLight text-sendaiDark border border-sendai/25">全程僅住 2 間飯店</span>
+                <span class="px-3 py-1 rounded-full bg-kanazawaLight text-kanazawaDark border border-kanazawa/25">頭尾大眾運輸 ＋ 中間 2 天自駕</span>
+                <span class="px-3 py-1 rounded-full bg-[#EFEAE0] text-ink border border-[#DCD3C3]">長榮航空直飛</span>
+            </div>
+        </section>
+
+        <!-- 頁籤 1：方案總覽對比 -->
+        <div id="tab-overview" class="tab-panel active space-y-12">
+
+            <!-- 並排比較卡片 -->
+            <section class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-2">
+                <!-- 方案 1 卡片 -->
+                <article class="journal-card rounded-2xl p-6 sm:p-7 relative border-t-4 border-t-sendai">
+                    <div class="washi-tape bg-sendai/45"></div>
+                    <div class="flex items-start justify-between gap-3 mb-4">
+                        <div>
+                            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-sendaiLight text-sendaiDark mb-2">方案 1</span>
+                            <h2 class="font-serif text-2xl font-bold text-ink">南東北・仙台</h2>
+                            <p class="text-xs text-inkLight mt-1">涼爽新綠 × 松島灣遊船 × 藏王雪牆 × 天童溫泉</p>
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl bg-sendaiLight flex items-center justify-center text-sendaiDark shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 15c2.483 0 4.345-3 7-3s4.517 3 7 3c1.5 0 2.8-.7 4-2M5 10l4-5 4 4 3-3 3 4" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <dl class="space-y-3.5 text-sm border-t border-dashed border-[#DFD7C8] pt-4">
+                        <div>
+                            <dt class="text-xs font-semibold text-sendaiDark tracking-wide mb-0.5">主題特色</dt>
+                            <dd class="text-ink/90 leading-relaxed">五月氣候最涼爽乾爽（14～22°C），結合伊達政宗歷史、藏王御釜火山口湖、山寺名剎、日本三景松島遊船與三井 Outlet 仙台港集中採買。</dd>
+                        </div>
+                        <div>
+                            <dt class="text-xs font-semibold text-sendaiDark tracking-wide mb-0.5">住宿配置（全程僅 2 間飯店，行李不搬家）</dt>
+                            <dd class="text-ink/90">Day 1-2、4-5 住 <strong>Daiwa Roynet Hotel Sendai（東口）</strong>；Day 3 住 <strong>山形天童溫泉 B 飯店</strong>（一泊二食）。大行李寄放仙台飯店。</dd>
+                        </div>
+                        <div>
+                            <dt class="text-xs font-semibold text-sendaiDark tracking-wide mb-0.5">交通模式</dt>
+                            <dd class="text-ink/90">機場聯絡線、觀光巴士「るーぷる仙台」、JR 仙石線 ＋ <strong>Day 3-4 兩台 8 人座自駕</strong>（仙台站東口同點取還）。</dd>
+                        </div>
+                        <div>
+                            <dt class="text-xs font-semibold text-sendaiDark tracking-wide mb-0.5">適合族群亮點</dt>
+                            <dd class="text-ink/90">喜歡<strong>自然山海景觀</strong>、<strong>航班時段最舒適</strong>（10:15 起飛不用摸黑早起）、想逛大型 Outlet 採買的家族。</dd>
+                        </div>
+                    </dl>
+
+                    <div class="mt-6 pt-4 border-t border-[#EAE3D5] flex items-center justify-between gap-3">
+                        <span class="text-xs text-inkLight">仙台機場 (SDJ) 進出</span>
+                        <button onclick="switchTab('sendai')" class="px-4 py-2 rounded-full bg-sendai text-white text-xs font-medium hover:bg-sendaiDark transition shadow-sm">
+                            查看詳細行程與地圖 →
+                        </button>
+                    </div>
+                </article>
+
+                <!-- 方案 2 卡片 -->
+                <article class="journal-card rounded-2xl p-6 sm:p-7 relative border-t-4 border-t-kanazawa">
+                    <div class="washi-tape bg-kanazawa/45" style="transform: translateX(-50%) rotate(1.5deg);"></div>
+                    <div class="flex items-start justify-between gap-3 mb-4">
+                        <div>
+                            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-kanazawaLight text-kanazawaDark mb-2">方案 2</span>
+                            <h2 class="font-serif text-2xl font-bold text-ink">北陸・金澤</h2>
+                            <p class="text-xs text-inkLight mt-1">庭園茶屋 × 白川鄉合掌村 × 雨晴海岸 × 加賀溫泉/美食</p>
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl bg-kanazawaLight flex items-center justify-center text-kanazawaDark shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-7 9 7M5 10v9h14v-9M9 19v-5h6v5" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <dl class="space-y-3.5 text-sm border-t border-dashed border-[#DFD7C8] pt-4">
+                        <div>
+                            <dt class="text-xs font-semibold text-kanazawaDark tracking-wide mb-0.5">主題特色</dt>
+                            <dd class="text-ink/90 leading-relaxed">濃郁日本古都風華，一次收集日本三大名園「兼六園」、東茶屋街金箔體驗、世界遺產「白川鄉合掌村」、國寶瑞龍寺與富山灣雨晴海岸。</dd>
+                        </div>
+                        <div>
+                            <dt class="text-xs font-semibold text-kanazawaDark tracking-wide mb-0.5">住宿配置（全程僅 2 間飯店，行李不搬家）</dt>
+                            <dd class="text-ink/90">Day 1-2、4-5 住 <strong>Hotel Nikko Kanazawa（金澤日航飯店）</strong>；Day 3 住 <strong>白川鄉周邊／飛驒高山溫泉旅館</strong>（一泊二食）。</dd>
+                        </div>
+                        <div>
+                            <dt class="text-xs font-semibold text-kanazawaDark tracking-wide mb-0.5">交通模式</dt>
+                            <dd class="text-ink/90">機場利木津巴士、金澤市區計程車點對點接駁 ＋ <strong>Day 3-4 兩台 8 人座自駕</strong>（金澤站周邊同點取還）。</dd>
+                        </div>
+                        <div>
+                            <dt class="text-xs font-semibold text-kanazawaDark tracking-wide mb-0.5">適合族群亮點</dt>
+                            <dd class="text-ink/90">喜愛<strong>傳統庭園古街與茶道文化</strong>、想搭乘 <strong>B787-10 廣體客機</strong>、不介意去程早起以換取完整第一天的家族。</dd>
+                        </div>
+                    </dl>
+
+                    <div class="mt-6 pt-4 border-t border-[#EAE3D5] flex items-center justify-between gap-3">
+                        <span class="text-xs text-inkLight">小松機場 (KMQ) 進出</span>
+                        <button onclick="switchTab('kanazawa')" class="px-4 py-2 rounded-full bg-kanazawa text-white text-xs font-medium hover:bg-kanazawaDark transition shadow-sm">
+                            查看詳細行程與地圖 →
+                        </button>
+                    </div>
+                </article>
+            </section>
+
+            <!-- 長榮航空來回航班資訊與票價比較表 -->
+            <section class="journal-card rounded-2xl p-6 sm:p-8 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-dashed border-[#DFD7C8] pb-4">
+                    <div>
+                        <span class="text-xs font-medium tracking-widest text-inkLight uppercase">Flight Comparison</span>
+                        <h2 class="font-serif text-xl sm:text-2xl font-bold text-ink mt-0.5">長榮航空來回航班資訊與票價比較</h2>
+                    </div>
+                    <span class="text-xs text-inkLight">均含機上餐食、娛樂系統與 23kg 托運行李</span>
+                </div>
+
+                <div class="overflow-x-auto -mx-2 px-2">
+                    <table class="w-full min-w-[660px] text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="border-b-2 border-[#E0D8C8] text-xs text-inkLight">
+                                <th class="py-3 pr-4 font-semibold">比較項目</th>
+                                <th class="py-3 px-4 font-semibold text-sendaiDark bg-sendaiLight/60 rounded-tl-xl">方案 1：桃園 (TPE) ⇄ 仙台 (SDJ)</th>
+                                <th class="py-3 px-4 font-semibold text-kanazawaDark bg-kanazawaLight/60 rounded-tr-xl">方案 2：桃園 (TPE) ⇄ 小松 (KMQ)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-[#ECE5D8]">
+                            <tr>
+                                <td class="py-4 pr-4 font-medium text-ink whitespace-nowrap">去程（5/15 週六）</td>
+                                <td class="py-4 px-4 bg-sendaiLight/25">
+                                    <div class="font-semibold text-ink">長榮航空 BR118</div>
+                                    <div class="text-ink/85 mt-0.5">10:15 起飛 → 14:25 抵達（約 3 小時 10 分）</div>
+                                </td>
+                                <td class="py-4 px-4 bg-kanazawaLight/25">
+                                    <div class="font-semibold text-ink">長榮航空 BR158</div>
+                                    <div class="text-ink/85 mt-0.5">06:35 起飛 → 10:25 抵達（約 2 小時 50 分）</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 pr-4 font-medium text-ink whitespace-nowrap">回程（5/20 週四）</td>
+                                <td class="py-4 px-4 bg-sendaiLight/25">
+                                    <div class="font-semibold text-ink">長榮航空 BR117</div>
+                                    <div class="text-ink/85 mt-0.5">16:15 起飛 → 19:30 抵達（約 4 小時 15 分）</div>
+                                </td>
+                                <td class="py-4 px-4 bg-kanazawaLight/25">
+                                    <div class="font-semibold text-ink">長榮航空 BR157</div>
+                                    <div class="text-ink/85 mt-0.5">11:45 起飛 → 13:55 抵達（約 3 小時 10 分）</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 pr-4 font-medium text-ink whitespace-nowrap">參考票價 / 人</td>
+                                <td class="py-4 px-4 bg-sendaiLight/25">
+                                    <div class="font-bold text-sendaiDark text-base">NT$15,000 ～ 19,500</div>
+                                    <div class="text-xs text-inkLight mt-0.5">早鳥常態區間（含稅、餐食與 23kg 行李）</div>
+                                </td>
+                                <td class="py-4 px-4 bg-kanazawaLight/25">
+                                    <div class="font-bold text-kanazawaDark text-base">NT$15,000 ～ 19,500</div>
+                                    <div class="text-xs text-inkLight mt-0.5">早鳥常態區間（含稅、餐食與 23kg 行李）</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 pr-4 font-medium text-ink whitespace-nowrap">重點提醒與亮點</td>
+                                <td class="py-4 px-4 bg-sendaiLight/25 text-xs sm:text-sm leading-relaxed">
+                                    <span class="inline-block px-2 py-0.5 rounded bg-sendai/15 text-sendaiDark font-medium mr-1">舒適</span>
+                                    時段極佳，去程 10:15 不用摸黑早起，對 80 歲長者體力最友善。
+                                </td>
+                                <td class="py-4 px-4 bg-kanazawaLight/25 text-xs sm:text-sm leading-relaxed">
+                                    <span class="inline-block px-2 py-0.5 rounded bg-kanazawa/15 text-kanazawaDark font-medium mr-1">亮點</span>
+                                    2027/4/14～5/20 改以 <strong>B781（787-10）廣體客機</strong>執飛；
+                                    <span class="text-kanazawaDark font-medium">提醒：</span>去程 06:35 超早班，約需 04:00～04:30 抵達桃園機場。
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 12人團體購票小提醒 -->
+                <div class="rounded-xl bg-[#F4EFE6] border border-[#E2D9C8] p-4 flex items-start gap-3">
+                    <span class="text-lg leading-none mt-0.5">💡</span>
+                    <div class="text-xs sm:text-sm text-ink/90 leading-relaxed">
+                        <strong class="font-semibold text-ink">12 人團體購票小提醒：</strong>
+                        航空公司低價早鳥艙位通常每次僅釋出 2～4 個名額，若 12 人同時在官網一次下單，系統會自動跳至該艙等最高階票價。建議購票時拆成 <strong>「4＋4＋4」或「3＋3＋3＋3」分批同時購買</strong>，更能鎖住實惠價格！
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 頁籤 2：方案 1 南東北仙台 -->
+        <div id="tab-sendai" class="tab-panel space-y-10">
+            <!-- 方案標頭 -->
+            <div class="journal-card rounded-2xl p-6 sm:p-8 border-l-4 border-l-sendai flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-medium bg-sendaiLight text-sendaiDark mb-2">方案 1｜2 天自駕・僅住 2 間飯店版</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">2027 南東北仙台 家族 6 日遊</h2>
+                    <p class="text-xs sm:text-sm text-inkLight mt-2">
+                        🏨 <strong>住宿：</strong>Day 1-2、Day 4-5 宿 <strong>Daiwa Roynet Hotel Sendai（東口）</strong>；Day 3 宿 <strong>山形天童溫泉 B 飯店（一泊二食）</strong>
+                    </p>
+                </div>
+                <button onclick="switchTab('kanazawa')" class="self-start md:self-center px-4 py-2 rounded-full border border-kanazawa/40 text-kanazawaDark text-xs font-medium hover:bg-kanazawaLight transition whitespace-nowrap">
+                    切換看方案 2：金澤 →
+                </button>
+            </div>
+
+            <!-- 互動式 SVG 文青手繪風格地圖：方案 1 -->
+            <section class="journal-card rounded-2xl p-5 sm:p-7 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-[11px] font-medium tracking-widest text-sendaiDark uppercase">Illustrated Route Map</span>
+                        <h3 class="font-serif text-lg sm:text-xl font-bold text-ink">宮城・山形 行程路線示意圖</h3>
+                    </div>
+                    <div class="flex items-center gap-4 text-xs text-inkLight">
+                        <span class="inline-flex items-center gap-1.5">
+                            <span class="w-5 h-0.5 border-t-2 border-dashed border-[#5B7C99]"></span> 大眾運輸
+                        </span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <span class="w-5 h-0.5 border-t-2 border-solid border-sendai"></span> 2 天自駕環線
+                        </span>
+                    </div>
+                </div>
+
+                <div class="relative rounded-xl overflow-hidden border border-[#E5DDD0] bg-[#EEF3F0]">
+                    <svg id="map-sendai" viewBox="0 0 820 430" class="w-full h-auto block" role="img" aria-label="南東北仙台 6日遊手繪地圖">
+                        <defs>
+                            <filter id="paper-blur" x="-10%" y="-10%" width="120%" height="120%">
+                                <feGaussianBlur stdDeviation="2" />
+                            </filter>
+                        </defs>
+                        <!-- 柔和海洋背景（太平洋） -->
+                        <rect x="0" y="0" width="820" height="430" fill="#DDE9EB" />
+                        <!-- 海灣水波紋 -->
+                        <path d="M560 95 Q585 88 610 95 T660 95" fill="none" stroke="#B7CED3" stroke-width="1.8" stroke-linecap="round"/>
+                        <path d="M620 190 Q645 182 670 190 T720 190" fill="none" stroke="#B7CED3" stroke-width="1.8" stroke-linecap="round"/>
+                        <path d="M580 310 Q605 303 630 310 T680 310" fill="none" stroke="#B7CED3" stroke-width="1.8" stroke-linecap="round"/>
+                        <path d="M645 365 Q670 358 695 365" fill="none" stroke="#B7CED3" stroke-width="1.8" stroke-linecap="round"/>
+                        <text x="690" y="255" fill="#7D9EA6" font-size="15" font-family="Noto Serif TC" letter-spacing="4">太平洋</text>
+
+                        <!-- 山形縣柔和陸地 -->
+                        <path d="M25 35 Q160 15 305 40 Q320 130 300 220 Q290 310 310 395 Q160 415 30 385 Q5 210 25 35 Z" fill="#F2EDE1" stroke="#D9D0BF" stroke-width="1.5"/>
+                        <!-- 宮城縣柔和陸地（含松島灣海岸線） -->
+                        <path d="M300 40 Q470 25 565 85 Q525 125 538 158 Q565 180 515 215 Q495 265 520 340 Q485 385 310 395 Q290 310 300 220 Q320 130 300 40 Z" fill="#E9EFE7" stroke="#CBD6C7" stroke-width="1.5"/>
+                        <!-- 縣名水印 -->
+                        <text x="95" y="75" fill="#B5AC9B" font-size="16" font-family="Noto Serif TC" font-weight="600" letter-spacing="3">山形縣</text>
+                        <text x="365" y="75" fill="#9BB09F" font-size="16" font-family="Noto Serif TC" font-weight="600" letter-spacing="3">宮城縣</text>
+
+                        <!-- 松島灣小島群 -->
+                        <ellipse cx="562" cy="142" rx="9" ry="5" fill="#B7CBB8" />
+                        <ellipse cx="580" cy="150" rx="7" ry="4" fill="#9FB9A1" />
+                        <ellipse cx="556" cy="156" rx="6" ry="3.5" fill="#9FB9A1" />
+
+                        <!-- 大眾運輸路線：仙台機場 → 仙台站 -->
+                        <path d="M460 355 Q468 295 452 248" fill="none" stroke="#5B7C99" stroke-width="3" class="dash-route" />
+                        <!-- 大眾運輸路線：仙台站 → 瑞鳳殿/城跡 -->
+                        <path d="M452 248 Q425 232 396 246" fill="none" stroke="#5B7C99" stroke-width="2.5" stroke-dasharray="4 4" />
+                        <!-- 大眾運輸路線：JR仙石線 仙台站 → 松島灣 → Outlet -->
+                        <path d="M452 248 Q510 218 558 176" fill="none" stroke="#5B7C99" stroke-width="3" class="dash-route" />
+                        <path d="M558 176 Q550 218 518 258" fill="none" stroke="#5B7C99" stroke-width="2.8" class="dash-route" />
+                        <path d="M518 258 Q488 262 452 248" fill="none" stroke="#5B7C99" stroke-width="2.2" stroke-dasharray="4 4" />
+
+                        <!-- 2天自駕環線：仙台站 → 秋保 → 藏王御釜 → 天童溫泉 → 山寺 → 仙台站 -->
+                        <path d="M452 248 Q380 288 332 290 Q260 315 210 295 Q160 220 155 150 Q210 120 262 152 Q360 190 452 248" fill="none" stroke="#6B8E78" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" />
+
+                        <!-- 手繪小圖示：藏王雪牆山峰 -->
+                        <g transform="translate(182, 245)">
+                            <polygon points="0,24 16,0 32,24" fill="#B5C4C9" stroke="#7A8F96" stroke-width="1.2"/>
+                            <polygon points="10,9 16,0 22,9 18,7 16,10 13,7" fill="#FFFFFF"/>
+                        </g>
+                        <!-- 手繪小圖示：天童溫泉湯氣 -->
+                        <g transform="translate(134, 98)">
+                            <ellipse cx="18" cy="24" rx="14" ry="6" fill="#E8C9B8" stroke="#C87A5B" stroke-width="1.2"/>
+                            <path d="M12 19 Q10 13 13 9" fill="none" stroke="#C87A5B" stroke-width="1.6" stroke-linecap="round"/>
+                            <path d="M18 17 Q16 11 19 6" fill="none" stroke="#C87A5B" stroke-width="1.6" stroke-linecap="round"/>
+                            <path d="M24 19 Q22 13 25 9" fill="none" stroke="#C87A5B" stroke-width="1.6" stroke-linecap="round"/>
+                        </g>
+                        <!-- 手繪小圖示：松島遊覽船 -->
+                        <g transform="translate(578, 162)">
+                            <path d="M0 14 L28 14 L23 21 L5 21 Z" fill="#FFFFFF" stroke="#5B7C99" stroke-width="1.2"/>
+                            <rect x="6" y="9" width="14" height="5" rx="1" fill="#6B8E78"/>
+                        </g>
+
+                        <!-- 互動站點節點 -->
+                        <!-- 1. 仙台機場 -->
+                        <g class="map-node" data-map="sendai" data-title="仙台機場 (SDJ)" data-day="Day 1 / Day 6" data-desc="長榮 BR118 抵達、BR117 返台。搭機場聯絡線 25 分鐘直達仙台站。">
+                            <circle cx="460" cy="355" r="10" fill="#5B7C99" stroke="#FFFFFF" stroke-width="2.5"/>
+                            <text x="478" y="360" font-size="13" font-weight="600" fill="#3E3A36">仙台機場</text>
+                        </g>
+                        <!-- 2. JR 仙台站 -->
+                        <g class="map-node" data-map="sendai" data-title="JR 仙台站（Daiwa Roynet）" data-day="Day 1-2、4-5 連住" data-desc="東口出站 2 分鐘即達飯店，旁邊就是租車取還門市，行李寄放超方便！">
+                            <circle cx="452" cy="248" r="12" fill="#4D6B58" stroke="#FFFFFF" stroke-width="3"/>
+                            <text x="415" y="227" font-size="13.5" font-weight="700" fill="#3E3A36">JR 仙台站</text>
+                            <text x="404" y="241" font-size="10.5" fill="#6E6862">(Daiwa Roynet)</text>
+                        </g>
+                        <!-- 3. 瑞鳳殿 / 仙台城跡 -->
+                        <g class="map-node" data-map="sendai" data-title="瑞鳳殿 / 仙台城跡" data-day="Day 2" data-desc="搭觀光巴士「るーぷる仙台」輕鬆遊伊達政宗靈廟、青葉城與定禪寺通。">
+                            <circle cx="388" cy="244" r="8" fill="#5B7C99" stroke="#FFFFFF" stroke-width="2"/>
+                            <text x="330" y="226" font-size="11.5" font-weight="600" fill="#3E3A36">瑞鳳殿・城跡</text>
+                        </g>
+                        <!-- 4. 秋保磊磊峽 -->
+                        <g class="map-node" data-map="sendai" data-title="秋保溫泉・磊磊峽" data-day="Day 3（自駕）" data-desc="在覗橋輕鬆俯瞰心形岩與溪谷新綠，步行負擔低。">
+                            <circle cx="332" cy="290" r="9" fill="#6B8E78" stroke="#FFFFFF" stroke-width="2.5"/>
+                            <text x="310" y="317" font-size="12.5" font-weight="600" fill="#3E3A36">秋保磊磊峽</text>
+                        </g>
+                        <!-- 5. 藏王御釜 -->
+                        <g class="map-node" data-map="sendai" data-title="藏王御釜 & 雪牆" data-day="Day 3（自駕）" data-desc="五月藏王 Echo Line 可賞春季殘雪與火山口湖，山頂記得備防風外套。">
+                            <circle cx="210" cy="295" r="10" fill="#6B8E78" stroke="#FFFFFF" stroke-width="2.5"/>
+                            <text x="148" y="320" font-size="12.5" font-weight="600" fill="#3E3A36">藏王御釜</text>
+                        </g>
+                        <!-- 6. 山形天童溫泉 -->
+                        <g class="map-node" data-map="sendai" data-title="山形天童溫泉" data-day="Day 3 住宿" data-desc="平地大型溫泉鄉，享受露天風呂與一泊二食會席晚餐。">
+                            <circle cx="155" cy="150" r="11" fill="#C87A5B" stroke="#FFFFFF" stroke-width="2.5"/>
+                            <text x="72" y="155" font-size="13" font-weight="700" fill="#3E3A36">天童溫泉</text>
+                        </g>
+                        <!-- 7. 山寺（立石寺） -->
+                        <g class="map-node" data-map="sendai" data-title="山寺（立石寺）" data-day="Day 4（自駕）" data-desc="留足 2.5 小時！年輕組可挑戰千階石梯，80 歲長者在山腳茶屋喝茶遠眺。">
+                            <circle cx="262" cy="152" r="9" fill="#6B8E78" stroke="#FFFFFF" stroke-width="2.5"/>
+                            <text x="235" y="132" font-size="12.5" font-weight="600" fill="#3E3A36">山寺(立石寺)</text>
+                        </g>
+                        <!-- 8. 松島灣 -->
+                        <g class="map-node" data-map="sendai" data-title="松島灣遊覽船" data-day="Day 5（JR 仙石線）" data-desc="搭乘 50 分鐘仁王丸號大型遊覽船，坐著欣賞日本三景與海鷗，享用松島海鮮。">
+                            <circle cx="558" cy="176" r="10" fill="#5B7C99" stroke="#FFFFFF" stroke-width="2.5"/>
+                            <text x="536" y="128" font-size="13" font-weight="700" fill="#3E3A36">松島灣</text>
+                        </g>
+                        <!-- 9. 三井 Outlet 仙台港 -->
+                        <g class="map-node" data-map="sendai" data-title="三井 Outlet 仙台港" data-day="Day 5（JR 仙石線）" data-desc="東北最大 Outlet，動線平坦且休息座位充足，逛完順道享用晚餐再回仙台。">
+                            <circle cx="518" cy="258" r="9" fill="#5B7C99" stroke="#FFFFFF" stroke-width="2.5"/>
+                            <text x="533" y="264" font-size="12" font-weight="600" fill="#3E3A36">三井 Outlet 仙台港</text>
+                        </g>
+                    </svg>
+                    <!-- 提示框 -->
+                    <div id="tooltip-sendai" class="map-tooltip opacity-0 absolute bottom-3 left-3 right-3 sm:right-auto sm:max-w-xs bg-[#FFFDF9]/95 border border-sendai/40 rounded-xl p-3 shadow-lg text-xs">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <strong class="text-sm font-serif text-ink tooltip-title">點擊地圖站點查看亮點</strong>
+                            <span class="px-2 py-0.5 rounded-full bg-sendaiLight text-sendaiDark font-medium tooltip-day">互動導覽</span>
+                        </div>
+                        <p class="text-inkLight leading-relaxed tooltip-desc">滑鼠移過或點擊各圓點，即可瀏覽停留天數與行程特色。</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 每日行程時間軸：方案 1 -->
+            <section class="space-y-4">
+                <h3 class="font-serif text-xl font-bold text-ink pl-1">方案 1｜每日行程清單（Day 1 ～ Day 6）</h3>
+                <div class="relative border-l-2 border-sendai/35 ml-3 sm:ml-4 pl-6 sm:pl-8 space-y-6">
+                    <!-- Day 1 -->
+                    <div class="journal-card rounded-2xl p-5 relative">
+                        <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-sendai border-4 border-paper"></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h4 class="font-serif text-lg font-bold text-ink">Day 1｜5/15（六）抵達仙台・市區美食與適應</h4>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#E6EEF3] text-[#426078]">【大眾運輸】長榮 BR118＋機場聯絡線電車（約 25 分）＋步行</span>
+                        </div>
+                        <p class="text-sm text-ink/90 leading-relaxed">桃園 → 仙台機場 → 仙台站東口入住 Daiwa Roynet Hotel Sendai → 仙台炭烤牛舌大餐（飯店 1 樓「司」）。</p>
+                    </div>
+                    <!-- Day 2 -->
+                    <div class="journal-card rounded-2xl p-5 relative">
+                        <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-sendai border-4 border-paper"></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h4 class="font-serif text-lg font-bold text-ink">Day 2｜5/16（日）仙台市區經典巡禮</h4>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#E6EEF3] text-[#426078]">【大眾運輸】觀光循環巴士「るーぷる仙台（一日券）」＋步行</span>
+                        </div>
+                        <p class="text-sm text-ink/90 leading-relaxed">瑞鳳殿（長者可視體力於入口茶屋休息）→ 仙台城跡（青葉城，搭車直達山頂）→ 定禪寺通林蔭大道 → 仙台站 S-PAL / PARCO 採買。續住 Daiwa Roynet Hotel Sendai。</p>
+                    </div>
+                    <!-- Day 3 -->
+                    <div class="journal-card rounded-2xl p-5 relative border-l-4 border-l-sendai">
+                        <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-sendaiDark border-4 border-paper"></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h4 class="font-serif text-lg font-bold text-ink">Day 3｜5/17（一）秋保磊磊峽・藏王御釜・入住天童溫泉</h4>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-sendaiLight text-sendaiDark">【2 台 8 人座自駕 第 1 天】08:30 仙台站東口取車</span>
+                        </div>
+                        <p class="text-sm text-ink/90 leading-relaxed">大行李寄放仙台飯店，僅帶軟包出發｜秋保溫泉・磊磊峽 → 藏王 Echo Line 雪牆 & 藏王御釜 → 山形在地午餐 → 入住<strong>天童溫泉 B 飯店</strong>（露天風呂與一泊二食會席）。</p>
+                    </div>
+                    <!-- Day 4 -->
+                    <div class="journal-card rounded-2xl p-5 relative border-l-4 border-l-sendai">
+                        <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-sendaiDark border-4 border-paper"></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h4 class="font-serif text-lg font-bold text-ink">Day 4｜5/18（二）山寺立石寺・天童漫遊・返回仙台</h4>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-sendaiLight text-sendaiDark">【2 台 8 人座自駕 第 2 天・還車日】</span>
+                        </div>
+                        <p class="text-sm text-ink/90 leading-relaxed">天童晨湯與朝食 → 山寺（立石寺，留足 2.5 小時：年輕組登頂／長者山腳茶屋喝茶）→ 山形板蕎麥麵 → 天童周邊輕鬆逛 → 17:30～18:00 前仙台站東口滿油還車，步行回 Daiwa Roynet Hotel Sendai。</p>
+                    </div>
+                    <!-- Day 5 -->
+                    <div class="journal-card rounded-2xl p-5 relative">
+                        <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-sendai border-4 border-paper"></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h4 class="font-serif text-lg font-bold text-ink">Day 5｜5/19（三）松島灣遊船 & 三井 Outlet 仙台港</h4>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#E6EEF3] text-[#426078]">【大眾運輸】JR 仙石線電車＋步行/計程車短程接駁</span>
+                        </div>
+                        <p class="text-sm text-ink/90 leading-relaxed">松島灣大型遊覽船（仁王丸號）→ 松島海鮮午餐 → 瑞巖寺（彈性）→ 三井 Outlet Park 仙台港（購物＋晚餐）→ 返回仙台站。續住 Daiwa Roynet Hotel Sendai。</p>
+                    </div>
+                    <!-- Day 6 -->
+                    <div class="journal-card rounded-2xl p-5 relative">
+                        <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-sendai border-4 border-paper"></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h4 class="font-serif text-lg font-bold text-ink">Day 6｜5/20（四）最後採買・賦歸台灣</h4>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#E6EEF3] text-[#426078]">【大眾運輸】機場聯絡線電車＋長榮 BR117</span>
+                        </div>
+                        <p class="text-sm text-ink/90 leading-relaxed">睡到自然醒 → 仙台站 S-PAL / 藥妝補伴手禮（萩之月、毛豆奶昔）→ 仙台機場搭機返台。</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 頁籤 3：方案 2 北陸金澤 -->
+        <div id="tab-kanazawa" class="tab-panel space-y-10">
+            <!-- 方案標頭 -->
+            <div class="journal-card rounded-2xl p-6 sm:p-8 border-l-4 border-l-kanazawa flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-medium bg-kanazawaLight text-kanazawaDark mb-2">方案 2｜方案 B 溫泉環線版</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">2027 北陸・金澤 家族 6 日遊</h2>
+                    <p class="text-xs sm:text-sm text-inkLight mt-2">
+                        🏨 <strong>住宿：</strong>Day 1-2、Day 4-5 宿 <strong>Hotel Nikko Kanazawa（金澤日航飯店）</strong>；Day 3 宿 <strong>白川鄉周邊／飛驒高山溫泉旅館（一泊二食）</strong>
+                    </p>
+                </div>
+                <button onclick="switchTab('sendai')" class="self-start md:self-center px-4 py-2 rounded-full border border-sendai/40 text-sendaiDark text-xs font-medium hover:bg-sendaiLight transition whitespace-nowrap">
+                    ← 切換看方案 1：仙台
+                </button>
+            </div>
+
+            <!-- 互動式 SVG 文青手繪風格地圖：方案 2 -->
+            <section class="journal-card rounded-2xl p-5 sm:p-7 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-[11px] font-medium tracking-widest text-kanazawaDark uppercase">Illustrated Route Map</span>
+                        <h3 class="font-serif text-lg sm:text-xl font-bold text-ink">石川・富山・岐阜 行程路線示意圖</h3>
+                    </div>
+                    <div class="flex items-center gap-4 text-xs text-inkLight">
+                        <span class="inline-flex items-center gap-1.5">
+                            <span class="w-5 h-0.5 border-t-2 border-dashed border-[#5B7C99]"></span> 大眾運輸
+                        </span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <span class="w-5 h-0.5 border-t-2 border-solid border-kanazawa"></span> 2 天自駕環線
+                        </span>
+                    </div>
+                </div>
+
+                <div class="relative rounded-xl overflow-hidden border border-[#E5DDD0] bg-[#EEF3F0]">
+                    <svg id="map-kanazawa" viewBox="0 0 820 430" class="w-full h-auto block" role="img" aria-label="北陸金澤 6日遊手繪地圖">
+                        <!-- 柔和海洋背景（日本海 & 富山灣） -->
+                        <rect x="0" y="0" width="820" height="430" fill="#DDE9EB" />
+                        <path d="M120 80 Q145 73 170 80 T220 80" fill="none" stroke="#B7CED3" stroke-width="1.8" stroke-linecap="round"/>
+                        <path d="M475 72 Q500 65 525 72 T575 72" fill="none" stroke="#B7CED3" stroke-width="1.8" stroke-linecap="round"/>
+                        <path d="M75 180 Q100 173 125 180" fill="none" stroke="#B7CED3" stroke-width="1.8" stroke-linecap="round"/>
+                        <text x="115" y="128" fill="#7D9EA6" font-size="15" font-family="Noto Serif TC" letter-spacing="4">日本海</text>
+                        <text x="515" y="102" fill="#7D9EA6" font-size="13.5" font-family="Noto Serif TC" letter-spacing="3">富山灣</text>
+
+                        <!-- 北陸陸地色塊（石川・富山・岐阜） -->
+                        <path d="M165 390 Q180 280 245 205 Q295 140 355 110 Q425 90 480 125 Q540 165 615 110 Q690 75 775 120 Q800 260 765 395 Q460 420 165 390 Z" fill="#F4EDE5" stroke="#DECFC2" stroke-width="1.5"/>
+                        <!-- 富山區域柔和色塊 -->
+                        <path d="M450 112 Q540 165 615 110 Q690 75 775 120 L765 250 Q580 265 445 235 Z" fill="#ECEEE6" opacity="0.7" />
+                        <!-- 岐阜山區色塊 -->
+                        <path d="M315 265 Q480 235 660 260 L690 398 Q420 412 260 395 Z" fill="#EAE2D6" opacity="0.75" />
+
+                        <!-- 縣名水印 -->
+                        <text x="225" y="340" fill="#BA9E8C" font-size="15" font-family="Noto Serif TC" font-weight="600" letter-spacing="3">石川縣</text>
+                        <text x="650" y="210" fill="#93A390" font-size="15" font-family="Noto Serif TC" font-weight="600" letter-spacing="3">富山縣</text>
+                        <text x="455" y="382" fill="#AE9F8A" font-size="15" font-family="Noto Serif TC" font-weight="600" letter-spacing="3">岐阜縣</text>
+
+                        <!-- 大眾運輸：小松機場 → 金澤站 -->
+                        <path d="M210 278 Q265 232 318 190" fill="none" stroke="#5B7C99" stroke-width="3" class="dash-route" />
+
+                        <!-- 2天自駕環線：金澤站 → 白川鄉 → 溫泉鄉 → 高岡瑞龍寺 → 雨晴海岸 → 金澤站 -->
+                        <path d="M318 190 Q355 260 400 315 Q460 335 512 315 Q518 245 485 190 Q510 148 552 136 Q430 140 318 190" fill="none" stroke="#C87A5B" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" />
+
+                        <!-- 手繪小圖示：白川鄉三角屋頂合掌造 -->
+                        <g transform="translate(362, 265)">
+                            <polygon points="15,0 0,24 30,24" fill="#A68268" stroke="#6E523E" stroke-width="1.2"/>
+                            <rect x="7" y="16" width="16" height="8" fill="#F2E6D8"/>
+                        </g>
+                        <!-- 手繪小圖示：溫泉湯氣 -->
+                        <g transform="translate(525, 290)">
+                            <ellipse cx="16" cy="22" rx="13" ry="5.5" fill="#E8C9B8" stroke="#C87A5B" stroke-width="1.2"/>
+                            <path d="M10 17 Q8 11 11 7" fill="none" stroke="#C87A5B" stroke-width="1.5" stroke-linecap="round"/>
+                            <path d="M16 15 Q14 9 17 5" fill="none" stroke="#C87A5B" stroke-width="1.5" stroke-linecap="round"/>
+                            <path d="M22 17 Q20 11 23 7" fill="none" stroke="#C87A5B" stroke-width="1.5" stroke-linecap="round"/>
+                        </g>
+                        <!-- 手繪小圖示：雨晴海岸遠山 -->
+                        <g transform="translate(585, 92)">
+                            <polygon points="0,24 14,4 28,24" fill="#9BB3B8" stroke="#6C848A" stroke-width="1"/>
+                            <polygon points="18,24 30,9 42,24" fill="#B5C7CB" stroke="#6C848A" stroke-width="1"/>
+                            <polygon points="10,10 14,4 18,10" fill="#FFFFFF"/>
+                        </g>
+
+                        <!-- 互動站點節點 -->
+                        <!-- 1. 小松機場 -->
+                        <g class="map-node" data-map="kanazawa" data-title="小松機場 (KMQ)" data-day="Day 1 / Day 6" data-desc="長榮 BR158/BR157（5月升級 B787-10 廣體客機），搭利木津巴士 40 分鐘直達金澤站。">
+                            <circle cx="210" cy="278" r="10" fill="#5B7C99" stroke="#FFFFFF" stroke-width="2.5"/>
+                            <text x="125" y="284" font-size="13" font-weight="600" fill="#3E3A36">小松機場</text>
+                        </g>
+                        <!-- 2. 金澤站 -->
+                        <g class="map-node" data-map="kanazawa" data-title="金澤站（金澤日航・兼六園）" data-day="Day 1-2、4-5 連住" data-desc="鼓門地標、兼六園、近江町市場、東茶屋街、武家屋敷與茶道體驗，市區搭計程車輕鬆移動。">
+                            <circle cx="318" cy="190" r="12" fill="#9E5B40" stroke="#FFFFFF" stroke-width="3"/>
+                            <text x="230" y="176" font-size="13.5" font-weight="700" fill="#3E3A36">金澤站・兼六園</text>
+                            <text x="238" y="191" font-size="10.5" fill="#6E6862">(Hotel Nikko)</text>
+                        </g>
+                        <!-- 3. 白川鄉合掌村 -->
+                        <g class="map-node" data-map="kanazawa" data-title="白川鄉合掌村" data-day="Day 3（自駕）" data-desc="世界遺產合掌造聚落，五月翠綠田園風光，品嚐飛驒牛午餐。">
+                            <circle cx="400" cy="315" r="10" fill="#C87A5B" stroke="#FFFFFF" stroke-width="2.5"/>
+                            <text x="342" y="344" font-size="13" font-weight="700" fill="#3E3A36">白川鄉合掌村</text>
+                        </g>
+                        <!-- 4. 溫泉鄉 -->
+                        <g class="map-node" data-map="kanazawa" data-title="白川鄉周邊／飛驒高山溫泉" data-day="Day 3 住宿" data-desc="入住御宿結の庄、平瀨溫泉或飛驒高山溫泉旅館，享受一泊二食溫泉會席。">
+                            <circle cx="512" cy="315" r="11" fill="#6B8E78" stroke="#FFFFFF" stroke-width="2.5"/>
+                            <text x="488" y="344" font-size="12.5" font-weight="700" fill="#3E3A36">溫泉鄉一泊二食</text>
+                        </g>
+                        <!-- 5. 高岡瑞龍寺 -->
+                        <g class="map-node" data-map="kanazawa" data-title="高岡國寶・瑞龍寺" data-day="Day 4（自駕）" data-desc="北陸代表性國寶禪寺，建築對稱莊嚴、平緩好走，順道享用富山灣海鮮或冰見烏龍麵。">
+                            <circle cx="485" cy="190" r="9" fill="#C87A5B" stroke="#FFFFFF" stroke-width="2.5"/>
+                            <text x="498" y="196" font-size="12.5" font-weight="600" fill="#3E3A36">高岡瑞龍寺</text>
+                        </g>
+                        <!-- 6. 雨晴海岸 -->
+                        <g class="map-node" data-map="kanazawa" data-title="雨晴海岸" data-day="Day 4（自駕）" data-desc="沿富山灣吹海風散步，天氣晴朗時可遠眺立山連峰與女岩奇景。">
+                            <circle cx="552" cy="136" r="10" fill="#C87A5B" stroke="#FFFFFF" stroke-width="2.5"/>
+                            <text x="568" y="142" font-size="13" font-weight="700" fill="#3E3A36">雨晴海岸</text>
+                        </g>
+                    </svg>
+                    <!-- 提示框 -->
+                    <div id="tooltip-kanazawa" class="map-tooltip opacity-0 absolute bottom-3 left-3 right-3 sm:right-auto sm:max-w-xs bg-[#FFFDF9]/95 border border-kanazawa/40 rounded-xl p-3 shadow-lg text-xs">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <strong class="text-sm font-serif text-ink tooltip-title">點擊地圖站點查看亮點</strong>
+                            <span class="px-2 py-0.5 rounded-full bg-kanazawaLight text-kanazawaDark font-medium tooltip-day">互動導覽</span>
+                        </div>
+                        <p class="text-inkLight leading-relaxed tooltip-desc">滑鼠移過或點擊各圓點，即可瀏覽停留天數與行程特色。</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 每日行程時間軸：方案 2 -->
+            <section class="space-y-4">
+                <h3 class="font-serif text-xl font-bold text-ink pl-1">方案 2｜每日行程清單（Day 1 ～ Day 6）</h3>
+                <div class="relative border-l-2 border-kanazawa/35 ml-3 sm:ml-4 pl-6 sm:pl-8 space-y-6">
+                    <!-- Day 1 -->
+                    <div class="journal-card rounded-2xl p-5 relative">
+                        <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-kanazawa border-4 border-paper"></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h4 class="font-serif text-lg font-bold text-ink">Day 1｜5/15（六）抵達金澤・輕鬆適應</h4>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#E6EEF3] text-[#426078]">【大眾運輸】長榮 BR158＋機場利木津巴士（約 40 分）</span>
+                        </div>
+                        <p class="text-sm text-ink/90 leading-relaxed">桃園 → 小松機場 → 金澤站西口入住金澤日航飯店（Hotel Nikko Kanazawa）→ 鼓門與百番街散步 → 金澤料理晚餐。</p>
+                    </div>
+                    <!-- Day 2 -->
+                    <div class="journal-card rounded-2xl p-5 relative">
+                        <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-kanazawa border-4 border-paper"></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h4 class="font-serif text-lg font-bold text-ink">Day 2｜5/16（日）金澤經典文化</h4>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#E6EEF3] text-[#426078]">【大眾運輸】市區 3 台計程車點對點接駁</span>
+                        </div>
+                        <p class="text-sm text-ink/90 leading-relaxed">09:00 兼六園（留足 1.5～2 小時）→ 金澤城公園入口周邊 → 近江町市場海鮮午餐 → 14:30 東茶屋街 & 金箔工藝體驗（可順遊主計町茶屋街）。續住金澤日航飯店。</p>
+                    </div>
+                    <!-- Day 3 -->
+                    <div class="journal-card rounded-2xl p-5 relative border-l-4 border-l-kanazawa">
+                        <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-kanazawaDark border-4 border-paper"></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h4 class="font-serif text-lg font-bold text-ink">Day 3｜5/17（一）世界遺產白川鄉 × 溫泉一泊二食</h4>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-kanazawaLight text-kanazawaDark">【2 台 8 人座自駕 第 1 天】09:00 金澤站周邊取車</span>
+                        </div>
+                        <p class="text-sm text-ink/90 leading-relaxed">大行李寄放飯店，帶 1 晚過夜包出發｜10:15 白川鄉合掌村（飛驒牛午餐＋合掌造聚落）→ 14:30 前往溫泉旅館（白川鄉旁御宿結の庄/平瀨溫泉或飛驒高山）→ 享受溫泉與一泊二食會席。</p>
+                    </div>
+                    <!-- Day 4 -->
+                    <div class="journal-card rounded-2xl p-5 relative border-l-4 border-l-kanazawa">
+                        <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-kanazawaDark border-4 border-paper"></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h4 class="font-serif text-lg font-bold text-ink">Day 4｜5/18（二）高岡國寶 × 雨晴海岸 → 返回金澤還車</h4>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-kanazawaLight text-kanazawaDark">【2 台 8 人座自駕 第 2 天・還車日】</span>
+                        </div>
+                        <p class="text-sm text-ink/90 leading-relaxed">溫泉晨湯朝食 → 11:15 高岡國寶「瑞龍寺」→ 12:30 富山灣海鮮/冰見烏龍麵 → 14:00 雨晴海岸吹海風散步 → 17:30～18:00 前返回金澤站滿油還車，入住金澤日航飯店。</p>
+                    </div>
+                    <!-- Day 5 -->
+                    <div class="journal-card rounded-2xl p-5 relative">
+                        <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-kanazawa border-4 border-paper"></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h4 class="font-serif text-lg font-bold text-ink">Day 5｜5/19（三）金澤深度文化 & 家族晚宴</h4>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#E6EEF3] text-[#426078]">【大眾運輸】市區計程車點對點接駁</span>
+                        </div>
+                        <p class="text-sm text-ink/90 leading-relaxed">10:00 長町武家屋敷跡散步 → 14:00 茶道體驗 & 西茶屋街（可彈性搭配金澤 21 世紀美術館）→ 18:30 家族聚餐（加賀料理宴席）。續住金澤日航飯店。</p>
+                    </div>
+                    <!-- Day 6 -->
+                    <div class="journal-card rounded-2xl p-5 relative">
+                        <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-kanazawa border-4 border-paper"></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h4 class="font-serif text-lg font-bold text-ink">Day 6｜5/20（四）賦歸台灣</h4>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#E6EEF3] text-[#426078]">【大眾運輸】機場利木津巴士＋長榮 BR157</span>
+                        </div>
+                        <p class="text-sm text-ink/90 leading-relaxed">飯店早餐 → 金澤站西口搭利木津巴士赴小松機場 → 搭機返回台灣。</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 底部互動投票區：連結至專屬 Google 表單 -->
+        <section id="vote" class="journal-card rounded-2xl p-6 sm:p-10 relative text-center space-y-6 border-2 border-dashed border-[#D8CBB8]">
+            <div class="washi-tape bg-[#D9C8B4]/65" style="transform: translateX(-50%) rotate(0.5deg);"></div>
+            <div class="space-y-3">
+                <span class="text-xs font-medium tracking-widest text-inkLight uppercase">Family Vote • 2027</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">家族成員線上投票</h2>
+                <p class="text-sm sm:text-base text-inkLight leading-relaxed max-w-2xl mx-auto">
+                    看完「方案一：南東北・仙台 6 日遊」與「方案二：北陸・金澤 6 日遊」後，歡迎點擊下方按鈕前往 Google 表單投下您的一票！<br>
+                    所有人的選擇與備註都會自動即時彙整至後台試算表，12 位成員各自用手機填寫即可完成。
+                </p>
+            </div>
+
+            <div class="pt-2">
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSfepHb-6tdLfTsI-SLAhLuP7Vsa59ZOBU05X543PxNEmbezdQ/viewform?usp=publish-editor"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full text-white font-bold text-base sm:text-lg shadow-lg transition-all transform hover:-translate-y-0.5 hover:shadow-xl"
+                   style="background-color: #C86D51;">
+                    <span>📝 前往 Google 表單投票（即時彙整）</span>
+                </a>
+            </div>
+
+            <p class="text-xs text-inkLight">
+                點擊後將另開新分頁開啟表單 • 12 位成員各自用手機填寫即可完成
+            </p>
+        </section>
+
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="border-t border-[#E5DDD0] py-8 text-center text-xs text-inkLight space-y-1">
+        <p class="font-serif tracking-wide">2027 日本家族 6 日遊提案手帳｜12 位大人（含 80 歲長者）悠閒之旅</p>
+        <p>※ 航班時間與票價區間為參考資訊，實際請以長榮航空官網公告為準。</p>
+    </footer>
+
+    <script>
+        // 頁籤切換邏輯
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            const targetPanel = document.getElementById('tab-' + tabId);
+            if (targetPanel) targetPanel.classList.add('active');
+
+            document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+                const isActive = btn.dataset.tab === tabId;
+                btn.classList.remove('bg-ink', 'bg-sendai', 'bg-kanazawa', 'text-paper', 'text-white', 'shadow-sm', 'text-inkLight');
+                if (isActive) {
+                    if (tabId === 'sendai') {
+                        btn.classList.add('bg-sendai', 'text-white', 'shadow-sm');
+                    } else if (tabId === 'kanazawa') {
+                        btn.classList.add('bg-kanazawa', 'text-white', 'shadow-sm');
+                    } else {
+                        btn.classList.add('bg-ink', 'text-paper', 'shadow-sm');
+                    }
+                } else {
+                    btn.classList.add('text-inkLight');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 綁定頂部導覽頁籤點擊事件
+        document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        // 互動式 SVG 地圖 Tooltip 綁定
+        function setupMapTooltips() {
+            document.querySelectorAll('.map-node').forEach(node => {
+                const mapKey = node.dataset.map;
+                const tooltip = document.getElementById('tooltip-' + mapKey);
+                if (!tooltip) return;
+
+                const showTip = () => {
+                    tooltip.querySelector('.tooltip-title').textContent = node.dataset.title;
+                    tooltip.querySelector('.tooltip-day').textContent = node.dataset.day;
+                    tooltip.querySelector('.tooltip-desc').textContent = node.dataset.desc;
+                    tooltip.classList.remove('opacity-0');
+                    tooltip.classList.add('opacity-100');
+                };
+
+                node.addEventListener('mouseenter', showTip);
+                node.addEventListener('click', showTip);
+                node.addEventListener('touchstart', showTip, { passive: true });
+            });
+        }
+
+        // 初始化
+        window.addEventListener('DOMContentLoaded', () => {
+            setupMapTooltips();
+        });
+    </script>
+</body>
+</html>
