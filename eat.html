@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 日本南東北家族旅遊｜美食攻略與地圖查詢</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans TC & Noto Serif TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6F0',
+            surface: '#FFFDF8',
+            terracotta: '#C86D51',
+            'terracotta-dark': '#A8563D',
+            sage: '#6B8E78',
+            'sage-light': '#EEF4F0',
+            espresso: '#3E332B',
+            muted: '#7A6B5F',
+            dashedline: '#D8CBB8',
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'system-ui', 'sans-serif'],
+            serif: ['"Noto Serif TC"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* 柔和紙張紋理背景與長輩友善的基礎閱讀比例 */
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #FAF6F0;
+      color: #3E332B;
+      background-image: radial-gradient(#E5DACB 0.75px, transparent 0.75px);
+      background-size: 20px 20px;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .food-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .food-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -10px rgba(62, 51, 43, 0.16);
+    }
+    .food-card:hover .card-img {
+      transform: scale(1.04);
+    }
+    .card-img {
+      transition: transform 0.4s ease;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-animate {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen pb-24">
+
+  <!-- 頂部固定導覽列（含收藏計數與一鍵複製） -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-dashed border-dashedline shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="text-xl flex-shrink-0" aria-hidden="true">🍱</span>
+        <span class="font-serif font-bold text-espresso text-base sm:text-lg truncate">南東北 12 人美食手帳</span>
+      </div>
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <button
+          id="btn-filter-saved"
+          onclick="toggleSavedOnly()"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-sm font-medium border border-dashedline bg-surface text-espresso hover:border-terracotta transition touch-manipulation"
+          title="只顯示已收藏的餐廳"
+        >
+          <span id="saved-heart-icon">🤍</span>
+          <span>收藏</span>
+          <span id="saved-count-badge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-terracotta text-white text-xs font-bold">0</span>
+        </button>
+        <button
+          onclick="copyFavoritesToClipboard()"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-bold bg-sage text-white hover:bg-[#587864] shadow-sm transition touch-manipulation"
+        >
+          <span>📋</span>
+          <span class="hidden sm:inline">一鍵複製收藏清單（貼到 LINE 群組）</span>
+          <span class="sm:hidden">複製</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 pt-6 sm:pt-8 space-y-6">
+
+    <!-- 主標題與行程總覽橫幅 -->
+    <section class="bg-surface border-2 border-dashed border-dashedline rounded-3xl p-5 sm:p-8 shadow-sm relative overflow-hidden">
+      <div class="absolute -top-6 -right-6 w-28 h-28 bg-terracotta/10 rounded-full blur-xl pointer-events-none"></div>
+      <div class="absolute -bottom-8 -left-8 w-32 h-32 bg-sage/10 rounded-full blur-xl pointer-events-none"></div>
+
+      <div class="relative z-10 space-y-4">
+        <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-medium text-terracotta tracking-wider">
+          <span class="px-3 py-1 rounded-full bg-terracotta/10">2027/5/15（六）～ 5/20（四）</span>
+          <span class="px-3 py-1 rounded-full bg-sage-light text-sage">12人家族旅遊（含80歲長者）</span>
+        </div>
+
+        <h1 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-espresso leading-snug">
+          2027 日本南東北家族旅遊｜<br class="sm:hidden" />美食攻略與地圖查詢
+        </h1>
+
+        <div class="bg-[#F6EFE6] border border-dashed border-dashedline rounded-2xl p-4 sm:p-5 text-sm sm:text-base text-espresso leading-relaxed space-y-2">
+          <p class="flex items-start gap-2">
+            <span class="text-terracotta font-bold mt-0.5">✦</span>
+            <span><strong>早餐與溫泉餐食已定案：</strong>每日飯店早餐已包含（<strong>DAY 3 晚 ＆ DAY 4 早</strong>於天童溫泉享一泊二食）。</span>
+          </p>
+          <p class="flex items-start gap-2">
+            <span class="text-sage font-bold mt-0.5">✦</span>
+            <span><strong>看圖選店＋分組排隊：</strong>收錄 <strong>17 間 Google Maps 4.0 星以上</strong> 餐廳，每張卡片附料理縮圖讓長輩一眼看懂菜色，建議拆成 <span class="font-bold text-terracotta">4 人 × 3 組</span> 各自候補入場。</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 篩選區：天數頁籤 + 搜尋列 + 料理分類膠囊 -->
+    <section class="space-y-4">
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="day-tabs" role="tablist" aria-label="天數篩選"></div>
+
+      <div class="bg-surface border border-dashedline rounded-2xl p-4 space-y-3 shadow-sm">
+        <div class="relative">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted text-base" aria-hidden="true">🔍</span>
+          <input
+            type="text"
+            id="search-input"
+            oninput="handleSearch(this.value)"
+            placeholder="搜尋餐廳名稱、地區或招牌菜（如：善治郎、牡蠣、蕎麥麵）..."
+            class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-cream border border-dashedline text-espresso placeholder:text-muted/70 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-terracotta/40 focus:border-terracotta transition"
+          />
+          <button
+            id="clear-search-btn"
+            onclick="clearSearch()"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-espresso text-lg px-1"
+            aria-label="清除搜尋"
+          >×</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2" id="category-pills"></div>
+      </div>
+
+      <div class="flex items-center justify-between px-1 text-sm text-muted">
+        <span id="result-summary">共顯示 17 間精選餐廳</span>
+        <button onclick="resetAllFilters()" id="btn-reset-filters" class="hidden text-terracotta hover:underline font-medium">
+          重設所有篩選
+        </button>
+      </div>
+    </section>
+
+    <!-- 餐廳卡片列表 -->
+    <section id="restaurant-container" class="space-y-8"></section>
+
+    <!-- 空狀態提示 -->
+    <div id="empty-state" class="hidden bg-surface border-2 border-dashed border-dashedline rounded-3xl p-10 text-center space-y-3">
+      <div class="text-4xl">🍵</div>
+      <h3 class="font-serif text-xl font-bold text-espresso">找不到符合條件的餐廳</h3>
+      <p class="text-sm text-muted">試試切換其他天數、清除搜尋關鍵字，或取消「只看收藏」。</p>
+      <button onclick="resetAllFilters()" class="mt-2 px-5 py-2.5 rounded-full bg-terracotta text-white text-sm font-bold hover:bg-terracotta-dark transition">
+        顯示全部 17 間餐廳
+      </button>
+    </div>
+
+    <!-- 底部：4人×3組 分組用餐小撇步 -->
+    <section class="bg-sage-light border-2 border-dashed border-sage/40 rounded-3xl p-5 sm:p-7 space-y-4 mt-10">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-sage text-white text-lg">💡</span>
+        <h2 class="font-serif text-xl sm:text-2xl font-bold text-espresso">4 人 × 3 組 分組用餐小撇步</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-surface rounded-2xl p-4 border border-sage/20 space-y-1.5">
+          <h3 class="font-bold text-sage text-base">1. 各自先選 2～3 間備選</h3>
+          <p class="text-sm text-espresso leading-relaxed">
+            出發前可先用上方「加入收藏」記下心儀店家並一鍵複製貼到 LINE 群組。到現場後每 4 人各自挑人少的一間候補，不必讓 12 個人一起乾等大桌。
+          </p>
+        </div>
+        <div class="bg-surface rounded-2xl p-4 border border-sage/20 space-y-1.5">
+          <h3 class="font-bold text-sage text-base">2. 善用仙台站 3 樓牛舌通</h3>
+          <p class="text-sm text-espresso leading-relaxed">
+            DAY 1 抵達或遇雨時，<strong>JR 仙台站 3 樓牛舌通</strong>聚集善治郎、利久等多家名店，免出站吹風淋雨；一組排善治郎、另一組排利久，集合與回飯店都極省力。
+          </p>
+        </div>
+        <div class="bg-surface rounded-2xl p-4 border border-sage/20 space-y-1.5">
+          <h3 class="font-bold text-sage text-base">3. 長輩組優先選溫和熱食</h3>
+          <p class="text-sm text-espresso leading-relaxed">
+            若 80 歲長者吃不慣較有嚼勁的炭烤牛舌，優先選擇有<strong>熱湯、手打蕎麥麵、現炸天婦羅、蒸牡蠣</strong>或<strong>免久站舒適座位</strong>的店家（可點選上方「適合長者溫和料理」篩選）。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-muted pt-4 pb-6 space-y-1">
+      <p>2027 日本南東北家族 6 日遊｜宮城・山形美食地圖手帳</p>
+      <p>營業時間與公休日為行前參考資訊，出發前建議點擊「開啟 Google 地圖導航」確認最新營業狀態。</p>
+    </footer>
+  </main>
+
+  <!-- 底部浮動快捷列（手機版有收藏時提示） -->
+  <div id="floating-fav-bar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 hidden sm:hidden">
+    <button
+      onclick="copyFavoritesToClipboard()"
+      class="flex items-center gap-2 px-5 py-3 rounded-full bg-espresso text-cream text-sm font-bold shadow-lg border border-cream/20"
+    >
+      <span>📋 複製已收藏的 <span id="floating-count">0</span> 間餐廳至 LINE</span>
+    </button>
+  </div>
+
+  <!-- Toast 訊息提示框 -->
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-full bg-espresso text-cream text-sm font-medium shadow-xl whitespace-nowrap"></div>
+
+  <script>
+    // ---------------------------------------------------------
+    // 1. 手繪 SVG 食物插畫備援（當外部圖片載入失敗或離線時自動顯示）
+    // ---------------------------------------------------------
+    const SVG_FALLBACKS = {
+      gyutan: `
+        <svg viewBox="0 0 320 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="320" height="200" fill="#F4E4D4"/>
+          <ellipse cx="160" cy="112" rx="108" ry="62" fill="#3E332B"/>
+          <ellipse cx="160" cy="108" rx="98" ry="54" fill="#52443A"/>
+          <g transform="rotate(-8 130 104)">
+            <ellipse cx="122" cy="104" rx="46" ry="20" fill="#9E4A36"/>
+            <path d="M90 98 L152 94 M94 108 L156 104 M100 117 L148 114" stroke="#6E2E20" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <g transform="rotate(6 192 108)">
+            <ellipse cx="192" cy="108" rx="48" ry="21" fill="#B0553F"/>
+            <path d="M158 102 L222 99 M162 112 L226 109 M170 121 L218 118" stroke="#753121" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <ellipse cx="160" cy="138" rx="36" ry="12" fill="#7D9B76"/>
+          <text x="160" y="182" text-anchor="middle" fill="#6E5A4C" font-size="14" font-weight="bold" font-family="Noto Sans TC, sans-serif">炭烤厚切牛舌</text>
+        </svg>`,
+      tempura: `
+        <svg viewBox="0 0 320 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="320" height="200" fill="#F8EED8"/>
+          <ellipse cx="160" cy="126" rx="100" ry="42" fill="#E8DCC8" stroke="#C8B69A" stroke-width="3"/>
+          <path d="M98 112 Q130 70 185 88 Q210 96 226 116 Q175 130 98 112 Z" fill="#E2A43B"/>
+          <path d="M126 104 Q158 64 212 82 Q232 90 242 108 Q190 122 126 104 Z" fill="#EDB954"/>
+          <path d="M210 80 L236 70 L228 90 Z" fill="#C85E3D"/>
+          <circle cx="118" cy="118" r="16" fill="#6B8E78"/>
+          <text x="160" y="182" text-anchor="middle" fill="#6E5A4C" font-size="14" font-weight="bold" font-family="Noto Sans TC, sans-serif">現炸金黃天婦羅</text>
+        </svg>`,
+      robata: `
+        <svg viewBox="0 0 320 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="320" height="200" fill="#EDE3D9"/>
+          <rect x="65" y="118" width="190" height="36" rx="8" fill="#4A3B32"/>
+          <line x1="80" y1="126" x2="240" y2="126" stroke="#C86D51" stroke-width="4" stroke-dasharray="10 8"/>
+          <line x1="90" y1="68" x2="225" y2="112" stroke="#D8C29D" stroke-width="4" stroke-linecap="round"/>
+          <rect x="112" y="70" width="22" height="18" rx="4" transform="rotate(18 123 79)" fill="#A84C32"/>
+          <rect x="142" y="80" width="22" height="18" rx="4" transform="rotate(18 153 89)" fill="#6B8E78"/>
+          <rect x="172" y="90" width="22" height="18" rx="4" transform="rotate(18 183 99)" fill="#B55B40"/>
+          <path d="M130 56 Q136 44 130 34 M160 56 Q166 44 160 34 M190 58 Q196 46 190 36" stroke="#C86D51" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.6"/>
+          <text x="160" y="182" text-anchor="middle" fill="#6E5A4C" font-size="14" font-weight="bold" font-family="Noto Sans TC, sans-serif">炭火爐端燒・烤肉</text>
+        </svg>`,
+      cafe: `
+        <svg viewBox="0 0 320 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="320" height="200" fill="#EFF3EC"/>
+          <ellipse cx="160" cy="144" rx="82" ry="18" fill="#D5DDD0"/>
+          <path d="M112 88 H208 V120 C208 140 188 150 160 150 C132 150 112 140 112 120 Z" fill="#FFFDF8" stroke="#6B8E78" stroke-width="4"/>
+          <path d="M208 98 C228 98 228 128 208 128" fill="none" stroke="#6B8E78" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="160" cy="90" rx="46" ry="10" fill="#8C5B3C"/>
+          <path d="M142 66 Q148 54 142 42 M162 64 Q168 50 162 38 M182 66 Q188 54 182 42" stroke="#9A8978" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <text x="160" y="182" text-anchor="middle" fill="#5A6E61" font-size="14" font-weight="bold" font-family="Noto Sans TC, sans-serif">暖心咖啡・輕食簡餐</text>
+        </svg>`,
+      soba: `
+        <svg viewBox="0 0 320 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="320" height="200" fill="#EFEAE1"/>
+          <rect x="78" y="88" width="164" height="62" rx="10" fill="#3E332B"/>
+          <rect x="88" y="96" width="144" height="46" rx="6" fill="#C9B28B"/>
+          <g stroke="#7A654D" stroke-width="3" fill="none" stroke-linecap="round">
+            <path d="M102 106 Q160 98 218 106"/>
+            <path d="M98 116 Q160 108 222 116"/>
+            <path d="M102 126 Q160 118 218 126"/>
+            <path d="M106 134 Q160 128 214 134"/>
+          </g>
+          <rect x="135" y="108" width="50" height="18" rx="4" fill="#2E3B30" opacity="0.85"/>
+          <line x1="88" y1="68" x2="232" y2="60" stroke="#A8563D" stroke-width="5" stroke-linecap="round"/>
+          <line x1="88" y1="76" x2="232" y2="70" stroke="#C86D51" stroke-width="5" stroke-linecap="round"/>
+          <text x="160" y="182" text-anchor="middle" fill="#6E5A4C" font-size="14" font-weight="bold" font-family="Noto Sans TC, sans-serif">山形手打板蕎麥麵</text>
+        </svg>`,
+      kaisendon: `
+        <svg viewBox="0 0 320 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="320" height="200" fill="#E8F1F0"/>
+          <path d="M88 102 H232 C232 142 200 160 160 160 C120 160 88 142 88 102 Z" fill="#C86D51"/>
+          <ellipse cx="160" cy="102" rx="72" ry="26" fill="#FFFDF8"/>
+          <ellipse cx="132" cy="96" rx="22" ry="12" transform="rotate(-15 132 96)" fill="#F0805D"/>
+          <ellipse cx="168" cy="90" rx="22" ry="12" transform="rotate(10 168 90)" fill="#C94A4A"/>
+          <ellipse cx="192" cy="102" rx="20" ry="11" transform="rotate(-10 192 102)" fill="#F4C97D"/>
+          <circle cx="152" cy="108" r="8" fill="#E65A3E"/>
+          <circle cx="164" cy="110" r="7" fill="#F06F4B"/>
+          <circle cx="144" cy="112" r="6" fill="#E65A3E"/>
+          <text x="160" y="182" text-anchor="middle" fill="#4E6B68" font-size="14" font-weight="bold" font-family="Noto Sans TC, sans-serif">新鮮厚切海鮮丼</text>
+        </svg>`,
+      oyster: `
+        <svg viewBox="0 0 320 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="320" height="200" fill="#E6F0EC"/>
+          <ellipse cx="160" cy="122" rx="102" ry="42" fill="#D4CFC5"/>
+          <ellipse cx="130" cy="112" rx="46" ry="24" transform="rotate(-10 130 112)" fill="#7A8682"/>
+          <ellipse cx="130" cy="112" rx="34" ry="15" transform="rotate(-10 130 112)" fill="#F6F2E9"/>
+          <ellipse cx="192" cy="116" rx="46" ry="24" transform="rotate(8 192 116)" fill="#6C7A76"/>
+          <ellipse cx="192" cy="116" rx="34" ry="15" transform="rotate(8 192 116)" fill="#FAF6EE"/>
+          <circle cx="160" cy="96" r="14" fill="#F2D06B"/>
+          <text x="160" y="182" text-anchor="middle" fill="#4E6B68" font-size="14" font-weight="bold" font-family="Noto Sans TC, sans-serif">松島肥美牡蠣料理</text>
+        </svg>`,
+      ramen: `
+        <svg viewBox="0 0 320 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="320" height="200" fill="#F7ECE4"/>
+          <path d="M84 96 H236 C236 140 204 158 160 158 C116 158 84 140 84 96 Z" fill="#A8563D"/>
+          <ellipse cx="160" cy="96" rx="74" ry="22" fill="#E9B872"/>
+          <ellipse cx="128" cy="94" rx="18" ry="10" fill="#8C4E32"/>
+          <circle cx="190" cy="94" r="14" fill="#FFFDF8"/>
+          <circle cx="190" cy="94" r="7" fill="#F29E38"/>
+          <path d="M138 106 Q160 98 182 106" stroke="#C89342" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <text x="160" y="182" text-anchor="middle" fill="#6E5A4C" font-size="14" font-weight="bold" font-family="Noto Sans TC, sans-serif">濃厚熱湯拉麵</text>
+        </svg>`,
+      sushi: `
+        <svg viewBox="0 0 320 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="320" height="200" fill="#EEF2F1"/>
+          <rect x="64" y="114" width="192" height="28" rx="6" fill="#C9A882"/>
+          <rect x="86" y="92" width="44" height="24" rx="8" fill="#FFFDF8"/>
+          <rect x="82" y="84" width="52" height="16" rx="8" fill="#E86A4A"/>
+          <rect x="138" y="92" width="44" height="24" rx="8" fill="#FFFDF8"/>
+          <rect x="134" y="84" width="52" height="16" rx="8" fill="#C84646"/>
+          <rect x="190" y="92" width="44" height="24" rx="8" fill="#FFFDF8"/>
+          <rect x="186" y="84" width="52" height="16" rx="8" fill="#F4C97D"/>
+          <text x="160" y="182" text-anchor="middle" fill="#4E6B68" font-size="14" font-weight="bold" font-family="Noto Sans TC, sans-serif">職人壽司・新鮮牡蠣</text>
+        </svg>`
+    };
+
+    // ---------------------------------------------------------
+    // 2. 完整 17 間精選餐廳資料庫（含 Unsplash 主圖與 SVG 備援類別）
+    // ---------------------------------------------------------
+    const RESTAURANTS = [
+      // DAY 1（5/15 週六）晚餐｜仙台站周邊
+      {
+        id: 1,
+        day: 'DAY 1',
+        dateLabel: '5/15（週六）',
+        mealSlot: 'DAY 1 晚餐｜仙台站周邊',
+        mealKey: 'day1-dinner',
+        name: '烤牛舌 善治郎 仙台站前本店',
+        query: 'たんや善治郎 仙台駅前本店 仙台',
+        rating: '4.4',
+        reviews: '3.4K',
+        hours: '每日 11:00–23:00（無公休）',
+        dishTag: '炭烤牛舌',
+        categories: ['牛舌'],
+        seniorFriendly: false,
+        img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80',
+        fallbackKey: 'gyutan',
+        highlight: '厚切牛舌定食、牛尾湯、山藥泥麥飯，座位數多翻桌快，非常適合第一天抵達、分組現場候位用餐。'
+      },
+      {
+        id: 2,
+        day: 'DAY 1',
+        dateLabel: '5/15（週六）',
+        mealSlot: 'DAY 1 晚餐｜仙台站周邊',
+        mealKey: 'day1-dinner',
+        name: '牛舌 善治郎 仙台站牛舌通',
+        query: 'たんや善治郎 牛たん通り店 仙台駅',
+        rating: '4.4',
+        reviews: '2.5K',
+        hours: '每日 10:00–21:30',
+        dishTag: '炭烤牛舌',
+        categories: ['牛舌', '適合長者溫和料理'],
+        seniorFriendly: true,
+        img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80',
+        fallbackKey: 'gyutan',
+        highlight: '位於 JR 仙台站 3 樓牛舌通內，免出站吹風淋雨，對 80 歲長者最方便，餐點品質與本店一致。'
+      },
+      {
+        id: 3,
+        day: 'DAY 1',
+        dateLabel: '5/15（週六）',
+        mealSlot: 'DAY 1 晚餐｜仙台站周邊',
+        mealKey: 'day1-dinner',
+        name: '利久 仙台站店',
+        query: '牛たん炭焼 利久 仙台駅店',
+        rating: '4.1',
+        reviews: '仙台站3F牛舌通',
+        hours: '每日營業（依車站商場公告）',
+        dishTag: '炭烤牛舌',
+        categories: ['牛舌'],
+        seniorFriendly: false,
+        img: 'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=800&q=80',
+        fallbackKey: 'gyutan',
+        highlight: '同樣位於仙台站 3 樓牛舌通，可搭配同樓層的善治郎一起拆組排隊，分流更快更省時。'
+      },
+      {
+        id: 4,
+        day: 'DAY 1',
+        dateLabel: '5/15（週六）',
+        mealSlot: 'DAY 1 晚餐｜仙台站周邊',
+        mealKey: 'day1-dinner',
+        name: '牛たん料理 閣 ブランドーム本店',
+        query: '牛たん料理 閣 ブランドーム本店 仙台',
+        rating: '4.5',
+        reviews: '2.6K',
+        hours: '週六日 11:00–14:30 / 17:00–22:30',
+        dishTag: '炭烤牛舌・牛舌生魚片',
+        categories: ['牛舌'],
+        seniorFriendly: false,
+        img: 'https://images.unsplash.com/photo-1615937657715-bc7b4b7962c1?auto=format&fit=crop&w=800&q=80',
+        fallbackKey: 'gyutan',
+        highlight: '位於一番町商店街內的老饕名店，招牌「牛舌生魚片（牛たんタタキ）」與角煮口碑極佳，適合想吃精緻一點的一組。'
+      },
+
+      // DAY 2（5/16 週日）午餐・晚餐｜定禪寺通・一番町・仙台站
+      {
+        id: 5,
+        day: 'DAY 2',
+        dateLabel: '5/16（週日）',
+        mealSlot: 'DAY 2 午餐・晚餐｜定禪寺通・一番町・仙台站',
+        mealKey: 'day2-all',
+        name: '牛舌 一仙',
+        query: '旨味太助 一仙 仙台',
+        rating: '4.4',
+        reviews: '1.6K',
+        hours: '週日 11:00–20:00',
+        dishTag: '炭烤牛舌・燉牛舌',
+        categories: ['牛舌'],
+        seniorFriendly: false,
+        img: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80',
+        fallbackKey: 'gyutan',
+        highlight: '一番町／定禪寺通旁，中午不休息時間好抓，逛完仙台城跡與定禪寺通後隨時能用餐。'
+      },
+      {
+        id: 6,
+        day: 'DAY 2',
+        dateLabel: '5/16（週日）',
+        mealSlot: 'DAY 2 午餐・晚餐｜定禪寺通・一番町・仙台站',
+        mealKey: 'day2-all',
+        name: 'Kappou Tempura Santaro',
+        query: 'Kappou Tempura Santaro 仙台',
+        rating: '4.4',
+        reviews: '443',
+        hours: '週二至週日 11:30–14:00 / 17:00–22:00（週一公休）',
+        dishTag: '現炸天婦羅',
+        categories: ['適合長者溫和料理'],
+        seniorFriendly: true,
+        img: 'https://images.unsplash.com/photo-1581184953963-d15972933db1?auto=format&fit=crop&w=800&q=80',
+        fallbackKey: 'tempura',
+        highlight: '位於立町／定禪寺通南側，現炸天婦羅定食口感清爽溫和，是 80 歲長者吃不慣牛舌時的絕佳替代選擇。'
+      },
+      {
+        id: 7,
+        day: 'DAY 2',
+        dateLabel: '5/16（週日）',
+        mealSlot: 'DAY 2 午餐・晚餐｜定禪寺通・一番町・仙台站',
+        mealKey: 'day2-all',
+        name: 'Robata',
+        query: '炉ばた 仙台 国分町',
+        rating: '4.9',
+        reviews: '2.4K',
+        hours: '週日 17:00–22:00',
+        dishTag: '爐端燒',
+        categories: ['牛舌'],
+        seniorFriendly: false,
+        img: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=800&q=80',
+        fallbackKey: 'robata',
+        highlight: '國分町／定禪寺通旁的歷史悠久爐端燒名店，炭火現烤海鮮與鄉土料理氛圍極佳，適合晚餐小酌烤物組。'
+      },
+
+      // DAY 3（5/17 週一）午餐｜藏王御釜下山途中
+      {
+        id: 8,
+        day: 'DAY 3',
+        dateLabel: '5/17（週一）',
+        mealSlot: 'DAY 3 午餐｜藏王御釜下山途中（當晚宿天童溫泉一泊二食）',
+        mealKey: 'day3-lunch',
+        name: '蔵王の大ちゃん',
+        query: '蔵王の大ちゃん 山形',
+        rating: '4.8',
+        reviews: '216',
+        hours: '週一 11:30–14:00 / 17:00–20:30（週三、四中午休）',
+        dishTag: '成吉思汗烤肉',
+        categories: ['牛舌'],
+        seniorFriendly: false,
+        img: 'https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=800&q=80',
+        fallbackKey: 'robata',
+        highlight: '山形藏王溫泉區，主打成吉思汗烤肉與在地家常料理，週一中午有營業，拆成 4 人 3 組入座非常彈性。'
+      },
+      {
+        id: 9,
+        day: 'DAY 3',
+        dateLabel: '5/17（週一）',
+        mealSlot: 'DAY 3 午餐｜藏王御釜下山途中（當晚宿天童溫泉一泊二食）',
+        mealKey: 'day3-lunch',
+        name: 'Enso Restaurant',
+        query: 'Enso Restaurant 遠刈田温泉 宮城',
+        rating: '4.5',
+        reviews: '170',
+        hours: '週一 06:30–17:00（週二公休）',
+        dishTag: '咖啡簡餐',
+        categories: ['適合長者溫和料理'],
+        seniorFriendly: true,
+        img: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80',
+        fallbackKey: 'cafe',
+        highlight: '宮城側遠刈田溫泉街，環境舒適文青，提供輕鬆簡餐、熱咖啡與烘焙點心，非常適合長輩坐著暖身休息。'
+      },
+
+      // DAY 4（5/18 週二）午餐｜山寺山腳下
+      {
+        id: 10,
+        day: 'DAY 4',
+        dateLabel: '5/18（週二）',
+        mealSlot: 'DAY 4 午餐｜山寺山腳下（早上於天童溫泉早餐）',
+        mealKey: 'day4-lunch',
+        name: 'Taimenseki 対面石',
+        query: '対面石 山寺 山形',
+        rating: '4.5',
+        reviews: '504',
+        hours: '週二 09:00–15:00（週三公休）',
+        dishTag: '山形板蕎麥麵・芋煮',
+        categories: ['蕎麥/麵類', '適合長者溫和料理'],
+        seniorFriendly: true,
+        img: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80',
+        fallbackKey: 'soba',
+        highlight: '就在山寺登山口對面！手打板蕎麥麵、熱芋煮與力餅，窗邊可賞溪谷山壁，適合長輩邊喝茶邊等年輕組下山。'
+      },
+      {
+        id: 11,
+        day: 'DAY 4',
+        dateLabel: '5/18（週二）',
+        mealSlot: 'DAY 4 午餐｜山寺山腳下（早上於天童溫泉早餐）',
+        mealKey: 'day4-lunch',
+        name: 'Enzou えんぞう',
+        query: 'えんぞう 山寺 山形',
+        rating: '4.3',
+        reviews: '767',
+        hours: '週二 11:00–15:00（週三公休）',
+        dishTag: '手打蕎麥麵・天婦羅',
+        categories: ['蕎麥/麵類', '適合長者溫和料理'],
+        seniorFriendly: true,
+        img: 'https://images.unsplash.com/photo-1617093727343-374698b1b08d?auto=format&fit=crop&w=800&q=80',
+        fallbackKey: 'soba',
+        highlight: '山寺山腳下高人氣手打蕎麥麵，搭配現炸天婦羅與芋煮套餐口碑極佳，4 人一組各自候補最剛好。'
+      },
+      {
+        id: 12,
+        day: 'DAY 4',
+        dateLabel: '5/18（週二）',
+        mealSlot: 'DAY 4 午餐｜山寺山腳下（早上於天童溫泉早餐）',
+        mealKey: 'day4-lunch',
+        name: '山形縣 美登屋 蕎麥麵店',
+        query: '美登屋 山寺 山形',
+        rating: '4.2',
+        reviews: '463',
+        hours: '每日 10:30–15:00',
+        dishTag: '蕎麥麵・丼飯・芋煮',
+        categories: ['蕎麥/麵類', '適合長者溫和料理'],
+        seniorFriendly: true,
+        img: 'https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80',
+        fallbackKey: 'soba',
+        highlight: '位於山寺商店街空間寬敞，冷熱蕎麥麵、天婦羅、丼飯與芋煮選擇多元，翻桌速度較快，對長者友善。'
+      },
+
+      // DAY 5（5/19 週三）午餐｜松島海岸
+      {
+        id: 13,
+        day: 'DAY 5',
+        dateLabel: '5/19（週三）',
+        mealSlot: 'DAY 5 午餐｜松島海岸（遊船碼頭周邊）',
+        mealKey: 'day5-lunch',
+        name: '漁師的海鮮丼',
+        query: '漁師の海鮮丼 松島 宮城',
+        rating: '4.4',
+        reviews: '872',
+        hours: '週三 11:00–15:00（週四、五公休）',
+        dishTag: '海鮮丼',
+        categories: ['海鮮/牡蠣'],
+        seniorFriendly: false,
+        img: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80',
+        fallbackKey: 'kaisendon',
+        highlight: '松島海岸高 CP 值厚切海鮮丼專門店，店內空間精巧，剛好非常適合拆成 4 人 1 組進去享鮮。'
+      },
+      {
+        id: 14,
+        day: 'DAY 5',
+        dateLabel: '5/19（週三）',
+        mealSlot: 'DAY 5 午餐｜松島海岸（遊船碼頭周邊）',
+        mealKey: 'day5-lunch',
+        name: '海鮮・浜焼き 牡蠣将',
+        query: '牡蠣将 松島 宮城',
+        rating: '4.7',
+        reviews: '293',
+        hours: '週三 11:00–15:00',
+        dishTag: '炭烤牡蠣・浜燒',
+        categories: ['海鮮/牡蠣', '適合長者溫和料理'],
+        seniorFriendly: true,
+        img: 'https://images.unsplash.com/photo-1626200419199-391ae4be7a41?auto=format&fit=crop&w=800&q=80',
+        fallbackKey: 'oyster',
+        highlight: '五大堂與福浦橋周邊，主打現烤肥美牡蠣與各式貝類熱食，適合喜歡吃熱騰騰海味的長輩與親友。'
+      },
+      {
+        id: 15,
+        day: 'DAY 5',
+        dateLabel: '5/19（週三）',
+        mealSlot: 'DAY 5 午餐｜松島海岸（遊船碼頭周邊）',
+        mealKey: 'day5-lunch',
+        name: '牡蠣吃到飽999 ヨシタケ食堂',
+        query: 'ヨシタケ食堂 松島 宮城',
+        rating: '4.4',
+        reviews: '468',
+        hours: '每日 11:00–17:00',
+        dishTag: '蒸牡蠣・海鮮定食',
+        categories: ['海鮮/牡蠣', '適合長者溫和料理'],
+        seniorFriendly: true,
+        img: 'https://images.unsplash.com/photo-1551248429-40975aa4de74?auto=format&fit=crop&w=800&q=80',
+        fallbackKey: 'oyster',
+        highlight: '松島海岸邊蒸牡蠣與海鮮定食，下午不休息，若遊船班次延誤或想避開 12 點尖峰用餐非常方便。'
+      },
+
+      // DAY 5（5/19 週三）晚餐｜三井 Outlet 仙台港 & 仙台站
+      {
+        id: 16,
+        day: 'DAY 5',
+        dateLabel: '5/19（週三）',
+        mealSlot: 'DAY 5 晚餐｜三井 Outlet 仙台港 & 仙台站',
+        mealKey: 'day5-dinner',
+        name: 'ramen ONE',
+        query: 'ramen ONE 仙台 宮城野区中野',
+        rating: '4.2',
+        reviews: '1.5K',
+        hours: '週三 11:00–15:00 / 18:00–21:00',
+        dishTag: '拉麵',
+        categories: ['蕎麥/麵類'],
+        seniorFriendly: false,
+        img: 'https://images.unsplash.com/photo-1557872943-16a5ac26437e?auto=format&fit=crop&w=800&q=80',
+        fallbackKey: 'ramen',
+        highlight: '靠近中野榮站與三井 Outlet 仙台港的人氣拉麵名店，逛完 Outlet 想吃碗熱湯麵再回仙台的年輕組首選。'
+      },
+      {
+        id: 17,
+        day: 'DAY 5',
+        dateLabel: '5/19（週三）',
+        mealSlot: 'DAY 5 晚餐｜三井 Outlet 仙台港 & 仙台站',
+        mealKey: 'day5-dinner',
+        name: 'Oysters & Sushi Umi No Okite',
+        query: '海の掟 仙台 東四市場',
+        rating: '4.3',
+        reviews: '1.2K',
+        hours: '週三 09:00–14:30 / 17:00–00:00',
+        dishTag: '牡蠣・壽司',
+        categories: ['海鮮/牡蠣', '適合長者溫和料理'],
+        seniorFriendly: true,
+        img: 'https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?auto=format&fit=crop&w=800&q=80',
+        fallbackKey: 'sushi',
+        highlight: '位於仙台市中心東四市場大樓 1 樓，新鮮牡蠣料理與壽司，非常適合搭 JR 回仙台站後的最後一晚慶功晚餐。'
+      }
+    ];
+
+    const DAY_OPTIONS = ['全部', 'DAY 1', 'DAY 2', 'DAY 3', 'DAY 4', 'DAY 5'];
+    const CATEGORY_OPTIONS = ['全部', '適合長者溫和料理', '牛舌', '海鮮/牡蠣', '蕎麥/麵類'];
+    const STORAGE_KEY = 'tohoku_2027_saved_restaurants_v1';
+
+    let state = {
+      selectedDay: '全部',
+      selectedCategory: '全部',
+      searchQuery: '',
+      savedOnly: false,
+      savedIds: loadSavedIds(),
+    };
+
+    function loadSavedIds() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveIdsToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.savedIds));
+      } catch (e) {
+        // 忽略無痕模式寫入錯誤
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 3. 圖片載入失敗時切換至手繪 SVG 食物插畫
+    // ---------------------------------------------------------
+    function handleImgError(imgEl, fallbackKey) {
+      const container = imgEl.parentElement;
+      imgEl.style.display = 'none';
+      const existingFallback = container.querySelector('.svg-fallback');
+      if (!existingFallback && SVG_FALLBACKS[fallbackKey]) {
+        const div = document.createElement('div');
+        div.className = 'svg-fallback absolute inset-0 w-full h-full';
+        div.innerHTML = SVG_FALLBACKS[fallbackKey];
+        container.insertBefore(div, container.firstChild);
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 4. 渲染控制項（天數頁籤 ＆ 分類膠囊）
+    // ---------------------------------------------------------
+    function renderFilters() {
+      const dayTabsEl = document.getElementById('day-tabs');
+      dayTabsEl.innerHTML = DAY_OPTIONS.map((day) => {
+        const active = state.selectedDay === day;
+        const label = day === '全部' ? '📅 全部天數' : day;
+        return `
+          <button
+            onclick="selectDay('${day}')"
+            class="flex-shrink-0 px-4 py-2 rounded-full text-sm font-bold transition touch-manipulation ${
+              active
+                ? 'bg-terracotta text-white shadow-sm'
+                : 'bg-surface text-espresso border border-dashedline hover:border-terracotta'
+            }"
+          >${label}</button>
+        `;
+      }).join('');
+
+      const catPillsEl = document.getElementById('category-pills');
+      catPillsEl.innerHTML = CATEGORY_OPTIONS.map((cat) => {
+        const active = state.selectedCategory === cat;
+        const isSenior = cat === '適合長者溫和料理';
+        let classes = '';
+        if (active) {
+          classes = isSenior ? 'bg-sage text-white shadow-sm' : 'bg-espresso text-cream shadow-sm';
+        } else {
+          classes = isSenior
+            ? 'bg-sage-light text-sage border border-sage/30 hover:bg-sage/15'
+            : 'bg-cream text-espresso border border-dashedline hover:border-espresso/40';
+        }
+        return `
+          <button
+            onclick="selectCategory('${cat}')"
+            class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition touch-manipulation ${classes}"
+          >${isSenior ? '🧓 ' : ''}${cat}</button>
+        `;
+      }).join('');
+    }
+
+    // ---------------------------------------------------------
+    // 5. 篩選與渲染餐廳卡片
+    // ---------------------------------------------------------
+    function getFilteredRestaurants() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return RESTAURANTS.filter((r) => {
+        if (state.savedOnly && !state.savedIds.includes(r.id)) return false;
+        if (state.selectedDay !== '全部' && r.day !== state.selectedDay) return false;
+        if (state.selectedCategory !== '全部' && !r.categories.includes(state.selectedCategory)) return false;
+        if (q) {
+          const hay = `${r.name} ${r.mealSlot} ${r.dishTag} ${r.highlight} ${r.categories.join(' ')} ${r.query}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderRestaurants() {
+      const container = document.getElementById('restaurant-container');
+      const emptyEl = document.getElementById('empty-state');
+      const summaryEl = document.getElementById('result-summary');
+      const resetBtn = document.getElementById('btn-reset-filters');
+
+      const filtered = getFilteredRestaurants();
+      const hasFilter =
+        state.selectedDay !== '全部' ||
+        state.selectedCategory !== '全部' ||
+        state.searchQuery.trim() !== '' ||
+        state.savedOnly;
+
+      resetBtn.classList.toggle('hidden', !hasFilter);
+      summaryEl.textContent = state.savedOnly
+        ? `目前顯示已收藏的 ${filtered.length} 間餐廳`
+        : `共顯示 ${filtered.length} 間精選餐廳（總計 ${RESTAURANTS.length} 間）`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+
+      const groups = [];
+      const groupMap = {};
+      filtered.forEach((r) => {
+        if (!groupMap[r.mealKey]) {
+          groupMap[r.mealKey] = { title: r.mealSlot, dateLabel: r.dateLabel, items: [] };
+          groups.push(groupMap[r.mealKey]);
+        }
+        groupMap[r.mealKey].items.push(r);
+      });
+
+      container.innerHTML = groups.map((group) => `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center gap-2 border-b-2 border-dashed border-dashedline pb-2">
+            <span class="px-2.5 py-0.5 rounded-md bg-terracotta text-white text-xs font-bold tracking-wide">${group.dateLabel}</span>
+            <h2 class="font-serif text-lg sm:text-xl font-bold text-espresso">${group.title}</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            ${group.items.map((r) => renderCard(r)).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderCard(r) {
+      const isSaved = state.savedIds.includes(r.id);
+      const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.query)}`;
+
+      const seniorBadge = r.seniorFriendly
+        ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-sage-light text-sage border border-sage/30 text-xs font-bold">🧓 適合長者溫和料理</span>`
+        : '';
+
+      return `
+        <article class="food-card bg-surface border-2 border-dashed ${
+          isSaved ? 'border-terracotta/70 bg-[#FFFBF5]' : 'border-dashedline'
+        } rounded-2xl overflow-hidden flex flex-col justify-between shadow-sm">
+          <!-- 頂部 16:10 料理縮圖橫幅 -->
+          <div class="relative aspect-[16/10] w-full bg-[#EFE7DC] overflow-hidden">
+            <img
+              src="${r.img}"
+              alt="${r.name} - ${r.dishTag}"
+              loading="lazy"
+              onerror="handleImgError(this, '${r.fallbackKey}')"
+              class="card-img w-full h-full object-cover"
+            />
+            <!-- 漸層遮罩提升徽章可讀性 -->
+            <div class="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/45 to-transparent pointer-events-none"></div>
+
+            <!-- 左上：Google 評分徽章 -->
+            <div class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface/95 backdrop-blur-sm text-espresso text-xs font-bold shadow">
+              <span class="text-amber-500">⭐</span>
+              <span>${r.rating}</span>
+              <span class="text-muted font-normal">(${r.reviews})</span>
+            </div>
+
+            <!-- 右上：料理類型標籤 -->
+            <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-espresso/85 backdrop-blur-sm text-cream text-xs font-bold shadow">
+              ${r.dishTag}
+            </div>
+          </div>
+
+          <!-- 卡片內容區 -->
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              ${seniorBadge ? `<div>${seniorBadge}</div>` : ''}
+
+              <h3 class="font-serif text-lg sm:text-xl font-bold text-espresso leading-snug">
+                ${r.name}
+              </h3>
+
+              <div class="flex items-start gap-2 text-xs sm:text-sm text-muted">
+                <span class="flex-shrink-0 mt-0.5">🕒</span>
+                <span>${r.hours}</span>
+              </div>
+
+              <p class="text-sm sm:text-[15px] text-espresso/90 leading-relaxed">
+                ${r.highlight}
+              </p>
+            </div>
+
+            <!-- 底部操作按鈕 -->
+            <div class="pt-3 border-t border-dashed border-dashedline/80 flex items-center gap-2.5">
+              <a
+                href="${mapUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-terracotta text-white text-sm font-bold hover:bg-terracotta-dark transition shadow-sm touch-manipulation"
+              >
+                <span>📍</span>
+                <span>開啟 Google 地圖導航</span>
+              </a>
+
+              <button
+                onclick="toggleSave(${r.id})"
+                aria-pressed="${isSaved}"
+                class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-sm font-bold border transition touch-manipulation ${
+                  isSaved
+                    ? 'bg-terracotta/10 border-terracotta text-terracotta'
+                    : 'bg-cream border-dashedline text-espresso hover:border-terracotta'
+                }"
+              >
+                <span>${isSaved ? '❤️' : '🤍'}</span>
+                <span>${isSaved ? '已收藏' : '收藏'}</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // ---------------------------------------------------------
+    // 6. 互動事件處理
+    // ---------------------------------------------------------
+    function selectDay(day) {
+      state.selectedDay = day;
+      renderFilters();
+      renderRestaurants();
+    }
+
+    function selectCategory(cat) {
+      state.selectedCategory = cat;
+      renderFilters();
+      renderRestaurants();
+    }
+
+    function handleSearch(val) {
+      state.searchQuery = val;
+      document.getElementById('clear-search-btn').classList.toggle('hidden', val.length === 0);
+      renderRestaurants();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('search-input');
+      input.value = '';
+      state.searchQuery = '';
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      renderRestaurants();
+    }
+
+    function toggleSavedOnly() {
+      state.savedOnly = !state.savedOnly;
+      updateSavedUI();
+      renderRestaurants();
+    }
+
+    function resetAllFilters() {
+      state.selectedDay = '全部';
+      state.selectedCategory = '全部';
+      state.searchQuery = '';
+      state.savedOnly = false;
+      document.getElementById('search-input').value = '';
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      updateSavedUI();
+      renderFilters();
+      renderRestaurants();
+    }
+
+    function toggleSave(id) {
+      const idx = state.savedIds.indexOf(id);
+      if (idx > -1) {
+        state.savedIds.splice(idx, 1);
+        showToast('已從收藏清單移除');
+      } else {
+        state.savedIds.push(id);
+        showToast('❤️ 已加入收藏清單');
+      }
+      saveIdsToStorage();
+      updateSavedUI();
+      renderRestaurants();
+    }
+
+    function updateSavedUI() {
+      const count = state.savedIds.length;
+      document.getElementById('saved-count-badge').textContent = count;
+      document.getElementById('floating-count').textContent = count;
+      document.getElementById('saved-heart-icon').textContent = state.savedOnly ? '❤️' : (count > 0 ? '💖' : '🤍');
+
+      const btnFilter = document.getElementById('btn-filter-saved');
+      if (state.savedOnly) {
+        btnFilter.classList.add('border-terracotta', 'bg-terracotta/10', 'text-terracotta');
+      } else {
+        btnFilter.classList.remove('border-terracotta', 'bg-terracotta/10', 'text-terracotta');
+      }
+
+      document.getElementById('floating-fav-bar').classList.toggle('hidden', count === 0);
+    }
+
+    function copyFavoritesToClipboard() {
+      const savedItems = RESTAURANTS.filter((r) => state.savedIds.includes(r.id));
+      if (savedItems.length === 0) {
+        showToast('尚未收藏任何餐廳，請先點擊卡片「收藏」');
+        return;
+      }
+
+      let text = `🍱 2027 日本南東北家族旅遊｜精選收藏餐廳清單（共 ${savedItems.length} 間）\n`;
+      text += `旅遊日期：2027/5/15（六）～ 5/20（四）\n`;
+      text += `建議方式：4 人 × 3 組各自候補入場\n\n`;
+
+      savedItems.forEach((r, idx) => {
+        const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.query)}`;
+        text += `${idx + 1}. [${r.day}] ${r.name}（${r.dishTag}｜Google ${r.rating}★）\n`;
+        text += `   營業時間：${r.hours}\n`;
+        text += `   地圖導航：${mapUrl}\n\n`;
+      });
+
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(`✅ 已複製 ${savedItems.length} 間收藏餐廳，可直接貼到 LINE！`);
+      } catch (err) {
+        showToast('複製失敗，請手動長按複製');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden', 'toast-animate');
+      void el.offsetWidth;
+      el.classList.add('toast-animate');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+      }, 2800);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateSavedUI();
+      renderFilters();
+      renderRestaurants();
+    });
+  </script>
+</body>
+</html>
